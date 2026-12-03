@@ -24,7 +24,7 @@ git clone https://github.com/yourusername/pandemonium-portfolio.git
 
 ```bash
 cd pandemonium-portfolio
-npm install
+pnpm install
 ```
 
 3. **Start the development server**: You can start the development server with:
