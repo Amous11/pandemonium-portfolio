@@ -51,10 +51,10 @@ jobs:
           set ssl:verify-certificate no;
           set ftp:ssl-force true;
           set ftp:ssl-protect-data true;
-          open --user \"$FTP_USER\" --env-password ftp.pandemoniumvisuals.com;
+          open --user $FTP_USER --env-password ftp.pandemoniumvisuals.com;
           pwd;
           ls;
-          put -O /public_html deploy.zip;
-          ls -la /public_html;
+          put -O / deploy.zip;
+          ls -la /;
           bye"
           echo "FTP upload completed"
