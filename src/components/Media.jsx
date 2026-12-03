@@ -6,6 +6,7 @@ import { Button } from "react-bootstrap";
 import vol from "../assets/mute.ico";
 import { VideoLoader } from "./VideoLoader";
 import { useMediaCarousel } from "./media-carousel-context";
+import { pages } from "../site.js";
 
 export function Media({
   src,
@@ -175,7 +176,12 @@ export function Media({
     </div>
   );
 
-  return <>{path ? <Link to={path}>{content}</Link> : content}</>;
+  return path ? (
+    <Link to={path}>
+      {pages[path] && <span className="visually-hidden">{pages[path].title}</span>}
+      {content}
+    </Link>
+  ) : content;
 }
 
 Media.propTypes = {

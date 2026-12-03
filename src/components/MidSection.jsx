@@ -1,4 +1,5 @@
 import { Col, Container, Row, Stack } from "react-bootstrap";
+import { siteName, pages } from "../site.js";
 import { link, mail } from "../utils/globals";
 
 export function MidSection() {
@@ -13,11 +14,9 @@ export function MidSection() {
             <p>-</p>
             <Row>
               <Col xs={6}>
+                <h1 className="visually-hidden">{siteName}</h1>
                 <p>
-                  <b>
-                    Pandemonium offers illustration, design, VFX, animation, and
-                    directorial services.
-                  </b>
+                  <b>{pages["/"].description}</b>
                 </p>
               </Col>
             </Row>

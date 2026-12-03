@@ -4,28 +4,26 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { TransparentNavbar } from "./components/TransparentNavbar.jsx";
 import { PageUp } from "./components/PageUp";
 import { MediaCarousel } from "./components/MediaCarousel";
-import MKBag from "./pages/MKBag.jsx";
-const HomePage = lazy(() => import("./pages/HomePage.jsx"));
-const ISC = lazy(() => import("./pages/ISC.jsx"));
-const Sony = lazy(() => import("./pages/Sony.jsx"));
-const Kamaana = lazy(() => import("./pages/Kamaana.jsx"));
-const Neura = lazy(() => import("./pages/Neura.jsx"));
-const Whiskey = lazy(() => import("./pages/Whiskey.jsx"));
-const Vape = lazy(() => import("./pages/Vape.jsx"));
-const SpeedCar = lazy(() => import("./pages/SpeedCar.jsx"));
-const Keyboard = lazy(() => import("./pages/Keyboard.jsx"));
-const Lotion = lazy(() => import("./pages/Lotion.jsx"));
-const Kamaana25 = lazy(() => import("./pages/Kamaana25.jsx"));
-const Particles = lazy(() => import("./pages/Particles.jsx"));
-const HardDrive = lazy(() => import("./pages/HardDrive.jsx"));
-const IkkariSerum = lazy(() => import("./pages/IkkariSerum.jsx"));
-const Team = lazy(() => import("./pages/Team.jsx"));
+import { pages, pageTitle, siteUrl } from "./site.js";
+
+const routes = Object.entries(pages).map(([path, page]) => ({
+  path,
+  Component: lazy(page.load),
+}));
 
 function App() {
   const location = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const pathname = location.pathname.replace(/\/$/, "") || "/";
+    const route = routes.find(({ path }) => path.toLowerCase() === pathname.toLowerCase());
+    if (route) {
+      const { path } = route;
+      document.title = pageTitle(path);
+      document.querySelector('meta[name="description"]')?.setAttribute("content", pages[path].description);
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", `${siteUrl}${path}`);
+    }
   }, [location.pathname]);
 
   return (
@@ -33,25 +31,12 @@ function App() {
       <TransparentNavbar />
       <Suspense>
         <LazyMotion features={domAnimation}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <MediaCarousel>
               <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/project/Isc" element={<ISC />} />
-                <Route path="/project/Sony" element={<Sony />} />
-                <Route path="/project/Kamaana" element={<Kamaana />} />
-                <Route path="/project/Kamaana25" element={<Kamaana25 />} />
-                <Route path="/project/Neura" element={<Neura />} />
-                <Route path="/project/Whiskey" element={<Whiskey />} />
-                <Route path="/project/Vape" element={<Vape />} />
-                <Route path="/project/SpeedCar" element={<SpeedCar />} />
-                <Route path="/project/MKBag" element={<MKBag />} />
-                <Route path="/project/Keyboard" element={<Keyboard />} />
-                <Route path="/project/Lotion" element={<Lotion />} />
-                <Route path="/project/Particles" element={<Particles />} />
-                <Route path="/project/HardDrive" element={<HardDrive />} />
-                <Route path="/project/IkkariSerum" element={<IkkariSerum />} />
-                <Route path="/team" element={<Team />} />
+                {routes.map(({ path, Component }) => (
+                  <Route key={path} path={path} element={<Component />} />
+                ))}
               </Routes>
             </MediaCarousel>
           </AnimatePresence>

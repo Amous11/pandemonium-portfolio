@@ -2,10 +2,10 @@ import { ProjectDescription } from "../components/ProjectDescription";
 import { ProductHeader } from "../components/ProductHeader";
 import { MediaGrid } from "../components/MediaGrid";
 import { Inner } from "../components/animation/Inner";
-import { projects } from "../utils/globals";
+import { pages } from "../site.js";
 
-export default function Kamaana() {
-  const project = projects.find((p) => p.name === "Kamaana");
+export default function Kamaana25() {
+  const project = pages["/project/Kamaana25"];
 
   const video =
     "https://res.cloudinary.com/amouscloud/video/upload/v1754405788/P12%20Kamaana%202025/Reveal_Final_u5kchw.mp4";
@@ -25,7 +25,7 @@ export default function Kamaana() {
   return (
     <Inner>
       <ProductHeader video={video} />
-      <ProjectDescription title={project.name} desc={project.description} />
+      <ProjectDescription title={project.title} desc={project.description} />
       <MediaGrid vids={[{ src: img1 }, { src: img2 }]} />
       <MediaGrid vids={[{ src: img3 }, { src: img4 }]} />
       <MediaGrid vids={[{ src: img5 }, { src: img6 }]} />
