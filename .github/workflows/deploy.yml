@@ -41,13 +41,17 @@ jobs:
         run: sudo apt-get install lftp
 
       - name: Deploy with lftp
+        env:
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           echo "Starting FTP upload..."
           lftp -d -e "
+          set cmd:fail-exit true;
           set ssl:verify-certificate no;
           set ftp:ssl-force true;
           set ftp:ssl-protect-data true;
-          open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ftp.pandemoniumvisuals.com;
+          open --user \"$FTP_USER\" --env-password ftp.pandemoniumvisuals.com;
           pwd;
           ls;
           put -O /public_html deploy.zip;
